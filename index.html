@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>俄罗斯顶尖大学留学指南</title>
+<style>
+  :root {
+    --deep-blue: #0A1F3F;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --bg-light: #F5F3EE;
+    --text-dark: #1A1A2E;
+    --text-light: #555;
+    --card-bg: #FFFFFF;
+    --shadow: 0 4px 24px rgba(10, 31, 63, 0.08);
+    --shadow-hover: 0 8px 36px rgba(10, 31, 63, 0.15);
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--deep-blue) 0%, #0D2B52 40%, #0A1F3F 100%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 20px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .hero .subtitle {
+    font-size: clamp(14px, 2vw, 18px);
+    color: var(--gold-light);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+  .hero .badge-row {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero .badge {
+    background: rgba(201, 168, 76, 0.15);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    color: var(--gold-light);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* TOC */
+  .toc-wrapper {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: -30px auto 40px;
+    max-width: 900px;
+    padding: 28px 32px;
+    position: relative;
+    z-index: 2;
+  }
+  .toc-wrapper h2 {
+    font-size: 18px;
+    color: var(--deep-blue);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toc-wrapper h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+  .toc-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+  }
+  .toc-list a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: block;
+    transition: all 0.2s;
+  }
+  .toc-list a:hover {
+    color: var(--gold);
+    background: rgba(201, 168, 76, 0.08);
+  }
+  .toc-list .rank-badge {
+    display: inline-block;
+    background: var(--deep-blue);
+    color: var(--gold-light);
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+
+  /* Cards */
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-bottom: 60px;
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.2s;
+    border: 1px solid #E8E5DF;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+  .card-header {
+    background: linear-gradient(135deg, var(--deep-blue) 0%, #0E264A 100%);
+    color: #fff;
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .card-header .name-block h2 {
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .card-header .name-block .en-name {
+    font-size: 13px;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+    font-style: italic;;
+  }
+  .card-header .qs-badge {
+    background: var(--gold);
+    color: var(--deep-blue);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .card-header .qs-badge span {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  .card-body {
+    padding: 24px 28px;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #E8E5DF;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-light);
+  }
+  .meta-item .label {
+    font-weight: 600;
+    color: var(--deep-blue);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--deep-blue);
+    margin-bottom: 8px;
+    padding-left: 12px;
+    border-left: 3px solid var(--gold);
+    letter-spacing: 0.5px;
+  }
+  .intro-text {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: justify;
+  }
+
+  .majors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .major-tag {
+    background: rgba(10, 31, 63, 0.04);
+    border: 1px solid rgba(10, 31, 63, 0.08);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  .major-tag strong {
+    display: block;
+    color: var(--deep-blue);
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .major-tag .desc {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .fee-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold) 0%, #B8942E 100%);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+    font-size: 13px;
+    background: var(--deep-blue);
+    color: rgba(255,255,255,0.6);
+  }
+  .footer a {
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 40px 16px 32px; }
+    .card-header { padding: 18px 20px; flex-direction: column; }
+    .card-body { padding: 18px 20px; }
+    .majors-grid { grid-template-columns: 1fr; }
+    .meta-row { flex-direction: column; gap: 8px; }
+    .toc-list { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>俄罗斯顶尖大学留学指南</h1>
+  <p class="subtitle">Top Russian Universities · Study Abroad Guide</p>
+  <div class="badge-row">
+    <span class="badge">QS世界排名</span>
+    <span class="badge">10所精选高校</span>
+    <span class="badge">2025-2026学年</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc-wrapper">
+    <h2>目录导航</h2>
+    <ul class="toc-list">
+      <li><a href="#msu">莫斯科国立大学 <span class="rank-badge">QS#94</span></a></li>
+      <li><a href="#bmstu">莫斯科鲍曼国立技术大学 <span class="rank-badge">QS#298</span></a></li>
+      <li><a href="#hse">高等经济大学 <span class="rank-badge">QS#298</span></a></li>
+      <li><a href="#rudn">俄罗斯人民友谊大学 <span class="rank-badge">QS#316</span></a></li>
+      <li><a href="#urfu">乌拉尔联邦大学 <span class="rank-badge">QS#335</span></a></li>
+      <li><a href="#spbu">圣彼得堡国立大学 <span class="rank-badge">QS#365</span></a></li>
+      <li><a href="#kfu">喀山联邦大学 <span class="rank-badge">QS#401</span></a></li>
+      <li><a href="#tsu">托木斯克国立大学 <span class="rank-badge">QS#431</span></a></li>
+      <li><a href="#nsu">新西伯利亚国立大学 <span class="rank-badge">QS#442</span></a></li>
+      <li><a href="#fefu">远东联邦大学</a></li>
+    </ul>
+  </div>
+
+  <!-- Cards -->
+  <div class="cards">
+
+    <!-- 1. 莫斯科国立大学 -->
+    <div class="card" id="msu">
+      <div class="card-header">
+        <div class="name-block">
+          <h2>莫斯科国立大学</h2>
+          <p class="en-name">Lomonosov Moscow State University (MSU)</p>
+        </div>
+        <div class="qs-badge">
+          QS 2025<br><span>俄罗斯</span>
+          <strong style="display:block;font-size:22px;line-height:1;">#94</strong>
+          <span>第1位</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <div class="meta-item"><span class="label">所在地</span> 莫斯科</div>
+          <div class="meta-item"><span class="label">建校年份</span> 1755年</div>
+          <div class="meta-item"><span class="label">在校学生</span> 约40,000人（含约10,000名国际学生）</div>
+          <div class="meta-item"><span class="label">诺贝尔奖得主</span> 13位</div>
+          <div class="meta-item"><span class="label">RAEX 俄罗斯排名</span> 第1位</div>
+        </div>
+        <p class="section-title">简介</p>
+        <p class="intro-text">莫斯科国立大学全称莫斯科国立罗蒙诺索夫大学，是俄罗斯联邦规模最大、历史最悠久的综合性研究型高等学府。大学建筑面积达100万平方米，拥有43个院系、370多个教研室、15个科研所，5,000名教师中约4,500名拥有博士学位，125位为俄罗斯科学院院士。主教学楼坐落在莫斯科西南的麻雀山顶，气势宏伟，是俄罗斯排名第一、欧洲顶尖、世界著名的教育、科学和文化中心。</p>
+        <p class="section-title">优势专业</p>
+        <div class="majors-grid">
+          <div class="major-tag"><strong>数学</strong><span class="desc">王牌专业，代数、几何分析等领域成果丰硕</span></div>
+          <div class="major-tag"><strong>物理学</strong><span class="desc">量子物理、核物理、天体物理全球领先</span></div>
+          <div class="major-tag"><strong>语言学</strong><span class="desc">俄语语言文学研究核心阵地</span></div>
+          <div class="major-tag"><strong>医学</strong><span class="desc">临床医学、基础医学、预防医学卓越</span></div>
+          <div class="major-tag"><strong>经济学</strong><span class="desc">宏观/微观/国际经济学实力雄厚</span></div>
+          <div class="major-tag"><strong>计算机科学</strong><span class="desc">AI、软件工程、数据挖掘前沿</span></div>
+        </div>
+        <span class="fee-badge">学费：4万 - 6.5万元人民币/年</span>
+      </div>
+    </div>
+
+    <!-- 2. 莫斯科鲍曼国立技术大学 -->
+    <div class="card" id="bmstu">
+      <div class="card-header">
+        <div class="name-block">
+          <h2>莫斯科鲍曼国立技术大学</h2>
+          <p class="en-name">Bauman Moscow State Technical University (BMSTU)</p>
+        </div>
+        <div class="qs-badge">
+          QS 2025<br><span>俄罗斯</span>
+          <strong style="display:block;font-size:22px;line-height:1;">#298</strong>
+          <span>第2位（RAEX）</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <div class="meta-item"><span class="label">所在地</span> 莫斯科</div>
+          <div class="meta-item"><span class="label">建校年份</span> 1830年</div>
+          <div class="meta-item"><span class="label">美誉</span> "俄罗斯的MIT"、"俄罗斯工科第一"</div>
+          <div class="meta-item"><span class="label">RAEX 俄罗斯排名</span> 第2位</div>
+        </div>
+        <p class="section-title">简介</p>
+        <p class="intro-text">莫斯科鲍曼国立技术大学成立于1830年，是俄罗斯历史最悠久、规模最大的技术类大学，被誉为"俄罗斯的MIT"。在RAEX 2025俄罗斯大学排名中位列第2，仅次于莫斯科国立大学，是俄罗斯工科教育的绝对标杆。学校在机械工程、航空航天、自动化等领域享誉国际，与俄罗斯航空、军工、航天企业保持紧密合作，毕业生在工业界和国防科技领域具有极高认可度。</p>
+        <p class="section-title">优势专业</p>
+        <div class="majors-grid">
+          <div class="major-tag"><strong>机械工程</strong><span class="desc">俄罗斯机械工程教育发源地</span></div>
+          <div class="major-tag"><strong>航空航天</strong><span class="desc">与俄罗斯航天局深度合作</span></div>
+          <div class="major-tag"><strong>自动化</strong><span class="desc">工业自动化与机器人全国领先</span></div>
+          <div class="major-tag"><strong>计算机科学</strong><span class="desc">软件工程、信息安全、嵌入式系统</span></div>
+        </div>
+        <span class="fee-badge">学费：3万 - 4万元人民币/年</span>
+      </div>
+    </div>
+
+    <!-- 3. 高等经济大学 -->
+    <div class="card" id="hse">
+      <div class="card-header">
+        <div class="name-block">
+          <h2>高等经济大学</h2>
+          <p class="en-name">HSE University</p>
+        </div>
+        <div class="qs-badge">
+          QS 2025<br><span>俄罗斯</span>
+          <strong style="display:block;font-size:22px;line-height:1;">#298</strong>
+          <span>福布斯第1位</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <div class="meta-item"><span class="label">所在地</span> 莫斯科（主校区）/ 圣彼得堡 / 下诺夫哥罗德 / 彼尔姆</div>
+          <div class="meta-item"><span class="label">建校年份</span> 1992年</div>
+          <div class="meta-item"><span class="label">美誉</span> "东欧智库"</div>
+          <div class="meta-item"><span class="label">RAEX 俄罗斯排名</span> 第7位</div>
+        </div>
+        <p class="section-title">简介</p>
+        <p class="intro-text">国家研究型高等经济大学于1992年在欧盟委员会支持下成立，是一所以经济学、管理学、社会科学、数学和计算机科学为主的欧洲顶尖公立综合高等院校。虽建校仅30余年，但发展极为迅速，被誉为"东欧智库"。HSE在福布斯俄罗斯100所最佳大学中排名第1，毕业生就业率名列前茅。学校拥有莫斯科、圣彼得堡、下诺夫哥罗德和彼尔姆四个校区，彼尔姆分校学费约为莫斯科主校区的一半。</p>
+        <p class="section-title">优势专业</p>
+        <div class="majors-grid">
+          <div class="major-tag"><strong>经济学</strong><span class="desc">俄罗斯经济学教育研究标杆</span></div>
+          <div class="major-tag"><strong>管理学</strong><span class="desc">MBA及管理类项目东欧领先</span></div>
+          <div class="major-tag"><strong>社会科学</strong><span class="desc">社会学、政治学全俄领先</span></div>
+          <div class="major-tag"><strong>计算机科学</strong><span class="desc">数据科学、AI方向国际顶尖</span></div>
+        </div>
+        <span class="fee-badge">学费：4.5万 - 12万元人民币/年</span>
+      </div>
+    </div>
+
+    <!-- 4. 俄罗斯人民友谊大学 -->
+    <div class="card" id="rudn">
+      <div class="card-header">
+        <div class="name-block">
+          <h2>俄罗斯人民友谊大学</h2>
+          <p class="en-name">RUDN University</p>
+        </div>
+        <div class="qs-badge">
+          QS 2025<br><span>俄罗斯</span>
+          <strong style="display:block;font-size:22px;line-height:1;">#316</strong>
+          <span>第3位</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <div class="meta-item"><span class="label">所在地</span> 莫斯科</div>
+          <div class="meta-item"><span class="label">建校年份</span> 1960年</div>
+          <div class="meta-item"><span class="label">国际学生来源</span> 来自158个国家</div>
+          <div class="meta-item"><span class="label">美誉</span> "世界政治家的摇篮"</div>
+          <div class="meta-item"><span class="label">RAEX 俄罗斯排名</span> 第14位</div>
+        </div>
+        <p class="section-title">简介</p>
+        <p class="intro-text">俄罗斯人民友谊大学是俄罗斯联邦政府直属国立大学，以培养国际关系和文化交流人才著称，被誉为"世界政治家的摇篮"。该校是全球最国际化的大学之一，来自158个国家的学生共同构成了多元文化学术社区。学校设有6个系、13个学院，提供56个领域专业、430余个高等教育项目，与联合国教科文组织、世界银行等200多家国际组织和企业合作。</p>
+        <p class="section-title">优势专业</p>
+        <div class="majors-grid">
+          <div class="major-tag"><strong>石油工程</strong><span class="desc">全球排名第40位</span></div>
+          <div class="major-tag"><strong>化学</strong><span class="desc">全球排名第42位</span></div>
+          <div class="major-tag"><strong>语言学</strong><span class="desc">全球排名第55位</span></div>
+          <div class="major-tag"><strong>数学</strong><span class="desc">全球排名第80位</span></div>
+          <div class="major-tag"><strong>医学</strong><span class="desc">临床医学本硕连读</span></div>
+        </div>
+        <span class="fee-badge">学费：2.5万 - 4万元人民币/年</span>
+      </div>
+    </div>
+
+    <!-- 5. 乌拉尔联邦大学 -->
+    <div class="card" id="urfu">
+      <div class="card-header">
+        <div class="name-block">
+          <h2>乌拉尔联邦大学</h2>
+          <p class="en-name">Ural Federal University (UrFU)</p>
+        </div>
+        <div class="qs-badge">
+          QS 2025<br><span>俄罗斯</span>
+          <strong style="display:block;font-size:22px;line-height:1;">#335</strong>
+          <span>第7位</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <div class="meta-item"><span class="label">所在地</span> 叶卡捷琳堡（俄罗斯第四大城市）</div>
+          <div class="meta-item"><span class="label">建校年份</span> 1920年（2011年合并组建）</div>
+          <div class="meta-item"><span class="label">在校学生</span> 约35,000人（含逾3,000名国际学生）</div>
+          <div class="meta-item"><span class="label">美誉</span> "俄罗斯工科重镇"</div>
+          <div class="meta-item"><span class="label">RAEX 俄罗斯排名</span> 第12位</div>
+        </div>
+        <p class="section-title">简介</p>
+        <p class="intro-text">乌拉尔联邦大学是俄罗斯联邦政府直属的国立综合性研究型大学，由原乌拉尔国立大学和乌拉尔国立技术大学于2011年合并组建，是俄罗斯"5-100计划"重点建设高校。学校现有10个学院，提供超过400个本硕博项目，与60多个国家的200多所高校合作，是上合组织大学和金砖五国网络大学成员。学校是俄罗斯唯一参与国际热核聚变实验反应堆（ITER）项目的高校，在材料科学和核能技术领域保持传统优势。知名校友包括俄罗斯首任总统叶利钦。</p>
+        <p class="section-title">优势专业</p>
+        <div class="majors-grid">
+          <div class="major-tag"><strong>材料科学与工程</strong><span class="desc">冶金与新材料方向突出</span></div>
+          <div class="major-tag"><strong>计算机科学</strong><span class="desc">与IBM、SAP合作培养</span></div>
+          <div class="major-tag"><strong>核能技术</strong><span class="desc">俄唯一参与ITER项目高校</span></div>
+          <div class="major-tag"><strong>国际经济</strong><span class="desc">全英语授课，双学位合作</span></div>
+          <div class="major-tag"><strong>石油工程</strong><span class="desc">与当地能源企业联合培养</span></div>
+          <div class="major-tag"><strong>数学</strong><span class="desc">与科学院乌拉尔分院合作</span></div>
+        </div>
+        <span class="fee-badge">学费：2万 - 4万元人民币/年</span>
+      </div>
+    </div>
+
+    <!-- 6. 圣彼得堡国立大学 -->
+    <div class="card" id="spbu">
+      <div class="card-header">
+        <div class="name-block">
+          <h2>圣彼得堡国立大学</h2>
+          <p class="en-name">Saint Petersburg State University (SPbU)</p>
+        </div>
+        <div class="qs-badge">
+          QS 2025<br><span>俄罗斯</span>
+          <strong style="display:block;font-size:22px;line-height:1;">#365</strong>
+          <span>第4位（RAEX）</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <div class="meta-item"><span class="label">所在地</span> 圣彼得堡</div>
+          <div class="meta-item"><span class="label">建校年份</span> 1724年（俄罗斯第二古老大学）</div>
+          <div class="meta-item"><span class="label">在校学生</span> 约30,000人</div>
+          <div class="meta-item"><span class="label">RAEX 俄罗斯排名</span> 第4位</div>
+        </div>
+        <p class="section-title">简介</p>
+        <p class="intro-text">圣彼得堡国立大学是俄罗斯历史最悠久的大学之一，由彼得大帝于1724年下令创建。作为俄罗斯科学、文化和教育的发源地之一，该校在人文社科领域享有盛誉。学校位于俄罗斯文化之都圣彼得堡市中心，拥有得天独厚的文化环境和学术氛围，培养了众多杰出的科学家、政治家和文化名人，在法学、语言学、历史学、国际关系等领域具有世界级影响力。</p>
+        <p class="section-title">优势专业</p>
+        <div class="majors-grid">
+          <div class="major-tag"><strong>法学</strong><span class="desc">俄罗斯法学教育标杆</span></div>
+          <div class="major-tag"><strong>语言学</strong><span class="desc">全球俄语教学核心基地</span></div>
+          <div class="major-tag"><strong>历史学</strong><span class="desc">深厚学术传统和档案资源</span></div>
+          <div class="major-tag"><strong>国际关系</strong><span class="desc">与外交部及国际组织合作</span></div>
+        </div>
+        <span class="fee-badge">学费：2.46万 - 5.5万元人民币/年</span>
+      </div>
+    </div>
+
+    <!-- 7. 喀山联邦大学 -->
+    <div class="card" id="kfu">
+      <div class="card-header">
+        <div class="name-block">
+          <h2>喀山联邦大学</h2>
+          <p class="en-name">Kazan Federal University (KFU)</p>
+        </div>
+        <div class="qs-badge">
+          QS 2025<br><span>俄罗斯</span>
+          <strong style="display:block;font-size:22px;line-height:1;">#401</strong>
+          <span>第5位</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <div class="meta-item"><span class="label">所在地</span> 喀山</div>
+          <div class="meta-item"><span class="label">建校年份</span> 1804年（俄罗斯第三古老大学）</div>
+          <div class="meta-item"><span class="label">在校学生</span> 约52,000人（含约11,500名国际学生）</div>
+          <div class="meta-item"><span class="label">著名校友</span> 列夫·托尔斯泰、列宁</div>
+          <div class="meta-item"><span class="label">RAEX 俄罗斯排名</span> 第20位</div>
+        </div>
+        <p class="section-title">简介</p>
+        <p class="intro-text">喀山联邦大学是继莫斯科国立大学和圣彼得堡国立大学之后，俄罗斯成立的第三所高等学府。建校200余年来始终享有盛名，培养出帝俄文学泰斗列夫·托尔斯泰、苏联文学奠基人高尔基、苏维埃缔造者列宁等杰出人物，被誉为"神话般的大学"。学校拥有超过4,000名教师，150余所研究实验室，图书馆藏超过500万册，设有10所博物馆和30多个国际学术与研究中心。</p>
+        <p class="section-title">优势专业</p>
+        <div class="majors-grid">
+          <div class="major-tag"><strong>医学</strong><span class="desc">基础医学与生物学实力雄厚</span></div>
+          <div class="major-tag"><strong>化学</strong><span class="desc">布特列罗夫化学学院世界知名</span></div>
+          <div class="major-tag"><strong>物理学</strong><span class="desc">凝聚态物理和材料科学突出</span></div>
+          <div class="major-tag"><strong>法学</strong><span class="desc">历史悠久，法律教育重镇</span></div>
+        </div>
+        <span class="fee-badge">学费：1.4万 - 3.5万元人民币/年</span>
+      </div>
+    </div>
+
+    <!-- 8. 托木斯克国立大学 -->
+    <div class="card" id="tsu">
+      <div class="card-header">
+        <div class="name-block">
+          <h2>托木斯克国立大学</h2>
+          <p class="en-name">Tomsk State University (TSU)</p>
+        </div>
+        <div class="qs-badge">
+          QS 2025<br><span>俄罗斯</span>
+          <strong style="display:block;font-size:22px;line-height:1;">#431</strong>
+          <span>第19位（RAEX）</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <div class="meta-item"><span class="label">所在地</span> 托木斯克</div>
+          <div class="meta-item"><span class="label">建校年份</span> 1878年（西伯利亚最古老大学）</div>
+          <div class="meta-item"><span class="label">美誉</span> "西伯利亚的雅典"</div>
+          <div class="meta-item"><span class="label">RAEX 俄罗斯排名</span> 第19位</div>
+        </div>
+        <p class="section-title">简介</p>
+        <p class="intro-text">托木斯克国立大学是西伯利亚地区历史最悠久的高等学府，建于1878年。作为西伯利亚的学术发源地，TSU在自然科学和人文社科领域拥有深厚的学术积淀，素有"西伯利亚的雅典"之称。托木斯克是俄罗斯著名的大学城，学术氛围浓厚、留学成本低。大学在地质学、生物学和物理学等基础研究领域具有国际影响力，拥有丰富的博物馆和科研收藏。</p>
+        <p class="section-title">优势专业</p>
+        <div class="majors-grid">
+          <div class="major-tag"><strong>地质学</strong><span class="desc">地质勘探与研究全国领先</span></div>
+          <div class="major-tag"><strong>生物学</strong><span class="desc">生物多样性和生态学为特色</span></div>
+          <div class="major-tag"><strong>物理学</strong><span class="desc">理论物理和应用物理传统优势</span></div>
+          <div class="major-tag"><strong>法学</strong><span class="desc">西伯利亚法学教育重镇</span></div>
+        </div>
+        <span class="fee-badge">学费：1.73万 - 3.42万元人民币/年</span>
+      </div>
+    </div>
+
+    <!-- 9. 新西伯利亚国立大学 -->
+    <div class="card" id="nsu">
+      <div class="card-header">
+        <div class="name-block">
+          <h2>新西伯利亚国立大学</h2>
+          <p class="en-name">Novosibirsk State University (NSU)</p>
+        </div>
+        <div class="qs-badge">
+          QS 2025<br><span>俄罗斯</span>
+          <strong style="display:block;font-size:22px;line-height:1;">#442</strong>
+          <span>第16位（RAEX）</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <div class="meta-item"><span class="label">所在地</span> 新西伯利亚（科学城 Akademgorodok）</div>
+          <div class="meta-item"><span class="label">建校年份</span> 1959年</div>
+          <div class="meta-item"><span class="label">特色定位</span> 俄罗斯科学院西伯利亚分院核心学术机构</div>
+          <div class="meta-item"><span class="label">RAEX 俄罗斯排名</span> 第16位</div>
+        </div>
+        <p class="section-title">简介</p>
+        <p class="intro-text">新西伯利亚国立大学坐落于世界著名的科学城（Akademgorodok），是俄罗斯科学院西伯利亚分院的学术核心。该校以卓越的数学、物理学和计算机科学教育闻名世界，虽建校较晚但凭借与俄罗斯科学院研究机构的深度整合迅速跻身顶尖大学之列。学校位于西伯利亚森林之中，周边环绕数十个研究所，本科生从低年级即可进入实验室进行实际研究。</p>
+        <p class="section-title">优势专业</p>
+        <div class="majors-grid">
+          <div class="major-tag"><strong>数学</strong><span class="desc">与科学院数学研究所深度合作</span></div>
+          <div class="major-tag"><strong>物理学</strong><span class="desc">粒子物理、凝聚态物理突出</span></div>
+          <div class="major-tag"><strong>计算机科学</strong><span class="desc">算法、AI、高性能计算国际声誉</span></div>
+          <div class="major-tag"><strong>自然科学</strong><span class="desc">化学、生物学俄罗斯名列前茅</span></div>
+        </div>
+        <span class="fee-badge">学费：约3.6万元人民币/年</span>
+      </div>
+    </div>
+
+    <!-- 10. 远东联邦大学 -->
+    <div class="card" id="fefu">
+      <div class="card-header">
+        <div class="name-block">
+          <h2>远东联邦大学</h2>
+          <p class="en-name">Far Eastern Federal University (FEFU)</p>
+        </div>
+        <div class="qs-badge" style="background:rgba(201,168,76,0.2);color:#E8D5A3;">
+          亚太地区<br>
+          <strong style="display:block;font-size:15px;line-height:1.4;">重点大学</strong>
+          <span>远东最大</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="meta-row">
+          <div class="meta-item"><span class="label">所在地</span> 符拉迪沃斯托克（海参崴）</div>
+          <div class="meta-item"><span class="label">特色定位</span> 亚太地区重点大学、俄罗斯远东最大高等学府</div>
+          <div class="meta-item"><span class="label">地理优势</span> 毗邻中国、日本、韩国</div>
+          <div class="meta-item"><span class="label">校园</span> 2012年APEC峰会举办地</div>
+        </div>
+        <p class="section-title">简介</p>
+        <p class="intro-text">远东联邦大学位于俄罗斯远东地区的符拉迪沃斯托克市，是俄罗斯远东地区规模最大、最具影响力的一流大学。学校坐落在美丽的太平洋海岸线上，拥有俄罗斯最现代化的大学校园，该校园曾作为2012年APEC峰会的举办地。凭借独特的地理位置，远东联邦大学致力于成为连接俄罗斯与亚太地区的教育和科研桥梁，是俄罗斯"向东看"战略中的重要教育支点。</p>
+        <p class="section-title">优势专业</p>
+        <div class="majors-grid">
+          <div class="major-tag"><strong>海洋学</strong><span class="desc">依托太平洋地理优势</span></div>
+          <div class="major-tag"><strong>国际关系</strong><span class="desc">亚太区域、东北亚地缘政治研究</span></div>
+          <div class="major-tag"><strong>东方学</strong><span class="desc">中日韩语言文化研究</span></div>
+          <div class="major-tag"><strong>工程学</strong><span class="desc">船舶工程、海洋工程、港口建设</span></div>
+        </div>
+        <span class="fee-badge">学费：2万 - 3万元人民币/年</span>
+      </div>
+    </div>
+
+  </div><!-- /cards -->
+</div><!-- /container -->
+
+<div class="footer">
+  <p>数据来源：各大学官方信息及QS世界大学排名 2025 | 学费为2025-2026学年参考值</p>
+  <p style="margin-top:6px;">俄罗斯顶尖大学留学指南 &copy; 2025</p>
+</div>
+
+</body>
+</html>
